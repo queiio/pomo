@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pomo-tui"
+version = "0.1.0"
+description = "A pomodoro timer that lives in your terminal, with a clean TUI."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["pomodoro", "timer", "tui", "productivity", "textual"]
+classifiers = [
+    "Environment :: Console :: Curses",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "textual>=0.79.0",
+]
+
+[project.scripts]
+pomo = "pomo.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pomo"]
